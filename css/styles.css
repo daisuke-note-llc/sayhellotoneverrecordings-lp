@@ -96,6 +96,10 @@ button { font: inherit; }
 .site-header.menu-visible .brand-logo-light { display: none; }
 .site-header.is-scrolled .brand-logo-dark,
 .site-header.menu-visible .brand-logo-dark { display: block; }
+/* 明るい背景のページ（アーティスト・ニュース記事）は最初から黒 */
+.site-header.on-light { color: var(--ink); }
+.site-header.on-light .brand-logo-light { display: none; }
+.site-header.on-light .brand-logo-dark { display: block; }
 .site-nav {
   display: flex;
   align-items: center;
