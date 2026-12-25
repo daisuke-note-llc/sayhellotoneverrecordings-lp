@@ -273,20 +273,40 @@ button { font: inherit; }
 }
 
 /* Catalog */
-.cat-table {
+.cat-grid {
   margin: 0;
-  padding: 0;
+  padding: 2rem 0 0;
   list-style: none;
   border-top: 2px solid var(--ink);
-}
-.cat-table li {
-  padding: 0.85rem 0;
   display: grid;
-  grid-template-columns: 6.5rem 1fr auto;
-  gap: 0.5rem 1.5rem;
-  align-items: baseline;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.75rem 1.5rem;
 }
+.cat-grid li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+.cat-jacket {
+  position: relative;
+  margin-bottom: 0.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(17, 17, 17, 0.08);
+}
+.cat-jacket img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cat-jacket img.is-portrait { object-fit: contain; }
+@media (max-width: 1100px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } }
 .cat-code {
   font-size: 0.72rem;
   font-weight: 800;
@@ -294,18 +314,17 @@ button { font: inherit; }
   font-variant-numeric: tabular-nums;
 }
 .cat-title {
-  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-size: 0.95rem;
+  line-height: 1.4;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  overflow-wrap: break-word;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 .cat-format {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--muted);
-  text-align: right;
-  white-space: nowrap;
 }
 .section-cta {
   margin-top: 2.5rem;
@@ -593,13 +612,6 @@ button { font: inherit; }
   .hero-index { display: none; }
   .section-heading { grid-template-columns: 2.3rem 1fr; }
   .section-heading h2 { font-size: clamp(2.6rem, 15vw, 5.5rem); }
-  .cat-table li {
-    grid-template-columns: 1fr auto;
-    gap: 0.2rem 1rem;
-  }
-  .cat-code { grid-column: 1; grid-row: 1; }
-  .cat-format { grid-column: 2; grid-row: 1; }
-  .cat-title { grid-column: 1 / -1; grid-row: 2; }
   .news-row { grid-template-columns: 4.5rem 1fr auto; gap: 1rem; }
   .footer-bottom { flex-direction: column; gap: 0.8rem; }
 }
